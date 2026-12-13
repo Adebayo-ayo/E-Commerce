@@ -1,0 +1,46 @@
+.hero-banner {
+  background: linear-gradient(
+    135deg,
+    rgba(230, 57, 70, 0.16),
+    rgba(58, 134, 255, 0.16)
+  );
+  border: 1px solid var(--glass-border);
+  border-radius: 1.25rem;
+}
+
+.product-card {
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  overflow: hidden;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-blue);
+}
+
+.product-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.category-btn.active {
+  background-color: var(--accent-red);
+  border-color: var(--accent-red);
+  color: #ffffff;
+}
+
+.cart-item-img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 0.65rem;
+}
+
+.modal-glass .modal-content {
+  background: var(--bg-color);
+  color: var(--text-color);
+  border: 1px solid var(--glass-border);
+  border-radius: 1rem;
+  box-shadow: var(--glass-shadow);
+}

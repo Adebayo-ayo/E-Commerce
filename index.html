@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Storefront | NOVA Store</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- ===== STICKY GLASS NAVBAR ===== -->
+    <nav class="navbar navbar-expand-lg glass-nav sticky-top py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold fs-4 text-reset" href="index.html">
+          NOVA<span style="color: var(--accent-red)">.</span>
+        </a>
+
+        <!-- Mobile Right Controls (Cart + Hamburger) -->
+        <div class="d-flex align-items-center gap-2 d-lg-none">
+          <a
+            href="cart.html"
+            class="btn glass-btn position-relative"
+            aria-label="Cart"
+          >
+            <i class="bi bi-bag-fill"></i>
+            <span
+              id="cartBadgeMobile"
+              class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+            >
+              0
+            </span>
+          </a>
+          <button
+            class="navbar-toggler glass-btn"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNav"
+            aria-controls="mainNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <i class="bi bi-list fs-4"></i>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+          <div
+            class="ms-auto d-flex flex-column flex-lg-row align-items-lg-center gap-3 mt-3 mt-lg-0"
+          >
+            <!-- Personalized Greeting -->
+            <span id="userGreeting" class="fw-medium">
+              Welcome, Shopper
+            </span>
+
+            <!-- Theme Toggle -->
+            <button
+              id="themeToggle"
+              type="button"
+              class="btn glass-btn"
+              aria-label="Toggle theme"
+            >
+              <i class="bi bi-sun-fill"></i>
+            </button>
+
+            <!-- Desktop Cart Button with Live Badge -->
+            <a
+              href="cart.html"
+              class="btn glass-btn position-relative d-none d-lg-inline-flex align-items-center gap-2"
+            >
+              <i class="bi bi-bag-fill"></i>
+              <span>Cart</span>
+              <span id="cartBadge" class="badge rounded-pill bg-danger">
+                0
+              </span>
+            </a>
+
+            <!-- Logout Button -->
+            <button id="logoutBtn" type="button" class="btn btn-accent-red">
+              <i class="bi bi-box-arrow-right me-1"></i> Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="container py-4 py-md-5">
+      <!-- Hero Section -->
+      <section class="hero-banner glass-card p-4 p-md-5 mb-5">
+        <div class="row align-items-center">
+          <div class="col-lg-8">
+            <span
+              class="badge mb-3 px-3 py-2"
+              style="background-color: var(--accent-blue)"
+            >
+              FLAGSHIP COLLECTION
+            </span>
+            <h1 class="display-5 fw-bold mb-3">
+              Upgrade Your Everyday Tech &amp; Style.
+            </h1>
+            <p class="lead text-muted-custom mb-4">
+              Explore curated consoles, smartphones, studio audio, and street
+              essentials—all in one place.
+            </p>
+            <a href="#catalogSection" class="btn btn-accent-red px-4 py-2">
+              Shop Catalog
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Search & Category Filter Controls -->
+      <section id="catalogSection" class="mb-4">
+        <div class="row g-3 align-items-center justify-content-between">
+          <!-- Category Filter Buttons -->
+          <div class="col-12 col-lg-7">
+            <div class="d-flex flex-wrap gap-2" id="categoryFilters">
+              <button
+                type="button"
+                class="btn glass-btn category-btn active"
+                data-category="All"
+              >
+                All
+              </button>
+              <button
+                type="button"
+                class="btn glass-btn category-btn"
+                data-category="Electronics"
+              >
+                Electronics
+              </button>
+              <button
+                type="button"
+                class="btn glass-btn category-btn"
+                data-category="Fashion"
+              >
+                Fashion
+              </button>
+              <button
+                type="button"
+                class="btn glass-btn category-btn"
+                data-category="Accessories"
+              >
+                Accessories
+              </button>
+            </div>
+          </div>
+
+          <!-- Search Input -->
+          <div class="col-12 col-lg-5">
+            <div class="input-group">
+              <span class="input-group-text form-control-glass border-end-0">
+                <i class="bi bi-search"></i>
+              </span>
+              <input
+                type="text"
+                id="searchInput"
+                class="form-control form-control-glass border-start-0"
+                placeholder="Search products by name..."
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Empty Filter Result Message (Hidden by default) -->
+      <div
+        id="noProductsMessage"
+        class="glass-card p-5 text-center d-none my-4"
+      >
+        <i class="bi bi-search fs-1 text-muted-custom mb-2 d-block"></i>
+        <h4 class="fw-bold">No matching products found</h4>
+        <p class="text-muted-custom mb-0">
+          Try clearing your search term or switching to another category.
+        </p>
+      </div>
+
+      <!-- Dynamic Product Grid -->
+      <section>
+        <div id="productGrid" class="row g-4">
+          <!-- JavaScript will render product cards here -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/store.js"></script>
+  </body>
+</html>
