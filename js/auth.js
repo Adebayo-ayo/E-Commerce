@@ -19,7 +19,7 @@ const showAlert = (animationType, elementId, message, color) => {
   error.style.display = 'block'
   setTimeout(() => {
     error.style.display = 'none'
-  }, 2000);
+  }, 3000);
 }
 
 const register = () => {
@@ -56,3 +56,31 @@ const register = () => {
 }
 
 
+
+let userLoginEmail
+let userLoginPassword
+
+const login = () => {
+  userLoginEmail = document.getElementById("loginEmail").value.trim().toLowerCase()
+  userLoginPassword = document.getElementById("loginPassword").value
+  const found = allUsers.find((savedUser) => savedUser.userEmail === userLoginEmail && savedUser.userPassword === userLoginPassword)
+  if (userLoginEmail.trim().toLowerCase() === "") {
+    showAlert("animate__shakeY", "loginErrorEmail", "Email can not be empty", "danger")
+  }
+  else if (userLoginPassword === "") {
+    showAlert("animate__shakeY", "loginErrorPass", "Kindly enter your password", "danger")
+    
+  }
+  else if (found) {
+    localStorage.setItem("loggedIn", JSON.stringify(found))
+    // showAlert("animate__shakeY", "loginError", "Login Successful", "info")
+    showAlert("animate__shakeY", "loginError", "Welcome Back!! " + found.userFullname, "info")
+    // alert(found.userFullname)
+    setTimeout(() => {
+      window.location.href = "index.html"
+    }, 1000);
+  }
+  else {
+    showAlert("animate__shakeY", "loginError", "Wrong Info", "danger")
+   }
+}
