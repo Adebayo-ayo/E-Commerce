@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+      <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+  />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sign Up | NOVA Store</title>
@@ -18,53 +22,54 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
+    
+    
     <!-- Top Floating Theme Toggle -->
     <button
-      id="themeToggle"
-      type="button"
-      class="btn glass-btn position-fixed top-0 end-0 m-3 z-3"
-      aria-label="Toggle theme"
+    id="themeToggle"
+    type="button"
+    class="btn glass-btn position-fixed top-0 end-0 m-3 z-3"
+    aria-label="Toggle theme"
     >
-      <i class="bi bi-sun-fill"></i>
-    </button>
-
-    <main class="container-fluid auth-wrapper min-vh-100 p-0">
-      <div class="row g-0 min-vh-100">
-        <!-- Left Half: Large Showcase Image (Desktop Only) -->
-        <div
-          class="col-lg-6 d-none d-lg-flex flex-column justify-content-end p-5 auth-showcase text-white"
-        >
-          <span class="badge bg-danger align-self-start mb-3 px-3 py-2">
-            NEW SEASON DROP
-          </span>
-          <h1 class="display-5 fw-bold">Next-Gen Gear, Delivered Fast.</h1>
-          <p class="lead text-light opacity-75 mb-0">
-            Create an account to shop flagship tech, audio, and streetwear.
-          </p>
-        </div>
-
-        <!-- Right Half: Registration Form -->
-        <div
-          class="col-12 col-lg-6 d-flex align-items-center justify-content-center p-4"
-        >
-          <div class="glass-card p-4 p-md-5 w-100" style="max-width: 460px">
-            <div class="mb-4">
-              <h2 class="fw-bold mb-1">
-                NOVA<span style="color: var(--accent-red)">.</span>
-              </h2>
-              <p class="text-muted-custom mb-0">Create your customer account</p>
-            </div>
-
-            <!-- Validation Error Banner (Hidden by default) -->
-            <div
-              id="signupError"
-              class="alert alert-danger py-2 d-none"
-              role="alert"
-            ></div>
-
+    <i class="bi bi-sun-fill"></i>
+  </button>
+  
+  <main class="container-fluid auth-wrapper min-vh-100 p-0">
+    <div class="row g-0 min-vh-100">
+      <!-- Left Half: Large Showcase Image (Desktop Only) -->
+      <div
+      class="col-lg-6 d-none d-lg-flex flex-column justify-content-end p-5 auth-showcase text-white"
+      >
+      <span class="badge bg-danger align-self-start mb-3 px-3 py-2">
+        NEW SEASON DROP
+      </span>
+      <h1 class="display-5 fw-bold">Next-Gen Gear, Delivered Fast.</h1>
+      <p class="lead text-light opacity-75 mb-0">
+        Create an account to shop flagship tech, audio, and streetwear.
+      </p>
+    </div>
+    
+    <!-- Right Half: Registration Form -->
+    <div
+    class="col-12 col-lg-6 d-flex align-items-center justify-content-center p-4"
+    >
+    <div class="glass-card p-4 p-md-5 w-100" style="max-width: 460px">
+      <div class="mb-4">
+        <h2 class="fw-bold mb-1">
+          NOVA<span style="color: var(--accent-red)">.</span>
+        </h2>
+        <p class="text-muted-custom mb-0">Create your customer account</p>
+      </div>
+      
+      <!-- Validation Error Banner (Hidden by default) -->
+      <div
+      id="checkEmpty"
+      ></div>
+      
+    
             <form id="signupForm" novalidate>
               <div class="mb-3">
-                <label for="fullName" class="form-label">Full Name</label>
+                <label for="fullName" class="form-label">Full Name<span id="nameerror"></span></label>
                 <input
                   type="text"
                   id="fullName"
@@ -74,8 +79,10 @@
                 />
               </div>
 
+
+      
               <div class="mb-3">
-                <label for="email" class="form-label">Email Address</label>
+                <label for="email" class="form-label">Email Address <span id="emailerror"></span></label>
                 <input
                   type="email"
                   id="email"
@@ -86,9 +93,10 @@
               </div>
 
               <div class="mb-3">
-                <label for="password" class="form-label">Password</label>
+                <label for="password" class="form-label">Password <span id="passworderror"></span></label>
                 <input
-                  type="password"
+                type="password"
+
                   id="password"
                   class="form-control form-control-glass"
                   placeholder="Minimum 6 characters"
@@ -98,10 +106,10 @@
 
               <div class="mb-4">
                 <label for="confirmPassword" class="form-label"
-                  >Confirm Password</label
+                  >Confirm Password <span id="confirmerror"></span> </label
                 >
                 <input
-                  type="password"
+                type="password"
                   id="confirmPassword"
                   class="form-control form-control-glass"
                   placeholder="Re-enter your password"
@@ -109,7 +117,7 @@
                 />
               </div>
 
-              <button type="submit" class="btn btn-accent-red w-100 py-2 mb-3">
+              <button type="button" onclick="register()"  class="btn btn-accent-red w-100 py-2 mb-3">
                 Create Account
               </button>
             </form>
