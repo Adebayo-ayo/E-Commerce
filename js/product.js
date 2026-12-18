@@ -91,13 +91,17 @@ const products = [
 ];
 
 // let show = document.getElementById("itemsPace")
-const foods = [{ name: "egg", category: "protein" },
-  { name: "rice", category: "carbohydrate" },
-  { name: "rice", category: "protein" },
-  { name: "water", category: "water" },
-  { name: "palmoil", category: "fats&oil" },
-  { name: "beans", category: "protein" },
-  { name: "Yam", category: "carbohydrate" }]
+
+
+// const foods = [{ name: "egg", category: "protein" },
+//   { name: "rice", category: "carbohydrate" },
+//   { name: "rice", category: "protein" },
+//   { name: "water", category: "water" },
+//   { name: "palmoil", category: "fats&oil" },
+//   { name: "beans", category: "protein" },
+//   { name: "Yam", category: "carbohydrate" }]
+
+
 // let key = document.getElementById("sayHiBtn")
 // key.addEventListener("click", () => {
 //   show.innerHTML= ""
@@ -113,18 +117,18 @@ const foods = [{ name: "egg", category: "protein" },
 
 // })
 
-let wantedprotein = (type) => {
-  let proteins = foods.filter((food) => { return food.category === type })
-  if (proteins.length <= 0) {
-    console.log("item not found");
+// let wantedprotein = (type) => {
+//   let proteins = foods.filter((food) => { return food.category === type })
+//   if (proteins.length <= 0) {
+//     console.log("item not found");
     
-  }
-  else{  console.log(proteins);
-  console.log(proteins.length);}
+//   }
+//   else{  console.log(proteins);
+//   console.log(proteins.length);}
 
-}                  
-wantedprotein("protein")
-wantedprotein("carbohydrate")
-wantedprotein("water")
-wantedprotein("fats&oil")
-wantedprotein("nothing")
+// }                  
+// wantedprotein("protein")
+// wantedprotein("carbohydrate")
+// wantedprotein("water")
+// wantedprotein("fats&oil")
+// wantedprotein("nothing")
