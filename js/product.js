@@ -76,16 +76,55 @@ const products = [
   },
   {
     id: 11,
-    name: "NOVA Heavyweight Hoodie",
+    name: "Nexa Heavyweight Hoodie",
     price: 75.0,
     category: "Fashion",
     image: "https://placehold.co/600x450/18181b/f4f4f5?text=Streetwear+Hoodie"
   },
   {
     id: 12,
-    name: "NOVA Varsity Bomber Jacket",
+    name: "Nexa Varsity Bomber Jacket",
     price: 120.0,
     category: "Fashion",
     image: "https://placehold.co/600x450/18181b/f4f4f5?text=Varsity+Jacket"
   }
 ];
+
+// let show = document.getElementById("itemsPace")
+const foods = [{ name: "egg", category: "protein" },
+  { name: "rice", category: "carbohydrate" },
+  { name: "rice", category: "protein" },
+  { name: "water", category: "water" },
+  { name: "palmoil", category: "fats&oil" },
+  { name: "beans", category: "protein" },
+  { name: "Yam", category: "carbohydrate" }]
+// let key = document.getElementById("sayHiBtn")
+// key.addEventListener("click", () => {
+//   show.innerHTML= ""
+//   foods.forEach((item,index) => {
+//     if (item.category === "carbohydrate") {
+//       show.innerHTML += `<p>${index+1}. ${item.name} ${item.category}</p>`
+//       console.log(item.name);
+//     }
+//     else {
+//       console.log("no");
+//     }
+//   })
+
+// })
+
+let wantedprotein = (type) => {
+  let proteins = foods.filter((food) => { return food.category === type })
+  if (proteins.length <= 0) {
+    console.log("item not found");
+    
+  }
+  else{  console.log(proteins);
+  console.log(proteins.length);}
+
+}                  
+wantedprotein("protein")
+wantedprotein("carbohydrate")
+wantedprotein("water")
+wantedprotein("fats&oil")
+wantedprotein("nothing")

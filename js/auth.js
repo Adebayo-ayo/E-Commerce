@@ -27,7 +27,7 @@ const register = () => {
   userEmail = document.getElementById("email").value.toLowerCase()
   userPassword = document.getElementById("password").value
   userConfirmPassword = document.getElementById("confirmPassword").value
-  const user = { userFullname: userFullname.trim(), userEmail: userEmail.trim, userPassword:userPassword.trim() }
+  const user = { userFullname: userFullname.trim(), userEmail: userEmail.trim(), userPassword:userPassword.trim() }
   if (!userFullname.trim() || !userEmail.trim() || !userPassword.trim() || !userConfirmPassword.trim()) {
     showAlert("animate__bounceIn", "checkEmpty", "kindly fill Your info", "danger")
   }
