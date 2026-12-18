@@ -24,7 +24,7 @@ const displayItem = (parameter) => {
     <h5 class="card-title">${item.name}</h5>
     <p class="card-text"> ${item.category}</p>
     <p class="btn btn-primary">#${item.price}</p>
-    <p class="btn btn-primary"> Add to Cart</p>
+    <p class="btn btn-primary" onclick="addToCart"> Add to Cart</p>
   </div>
 </div>` })
 }
