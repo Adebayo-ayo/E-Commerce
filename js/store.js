@@ -1,76 +1,107 @@
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
-const successful = JSON.parse(localStorage.getItem('loggedIn'));
+const successful = JSON.parse(localStorage.getItem("loggedIn"));
 if (!successful) {
-  window.location.href = "login.html"
-}
-else {
-  console.log(successful);
-  userGreeting.innerHTML = `<span style="color:green">Welcome Back! ${successful.userFullname}</span>`
+  window.location.href = "login.html";
+} else {
+  const greeting = document.getElementById("userGreeting");
+  if (greeting) {
+    greeting.innerHTML = `<span style="color:green">Welcome Back! ${successful.userFullname}</span>`;
+  }
 }
 
 const logout = () => {
-  localStorage.removeItem("loggedIn")
-  window.location.href = "login.html"
-}
+  localStorage.removeItem("loggedIn");
+  window.location.href = "login.html";
+};
 
-let display = document.getElementById("productGrid")
+const updateCartBadge = () => {
+  let totalItems = 0;
+  cart.forEach((item) => {
+    totalItems += item.quantity;
+  });
+
+  const desktopBadge = document.getElementById("cartBadge");
+  const mobileBadge = document.getElementById("cartBadgeMobile");
+
+  if (desktopBadge) desktopBadge.textContent = totalItems;
+  if (mobileBadge) mobileBadge.textContent = totalItems;
+};
+
+const addToCart = (productId) => {
+  const includeProduct = products.find((product) => product.id === productId);
+  if (!includeProduct) return;
+
+  const alreadyInCart = cart.find((item) => item.id === productId);
+
+  if (alreadyInCart) {
+    alreadyInCart.quantity += 1;
+  } else {
+    cart.push({
+      id: includeProduct.id,
+      name: includeProduct.name,
+      price: includeProduct.price,
+      image: includeProduct.image,
+      quantity: 1,
+    });
+  }
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+  updateCartBadge();
+};
+
+const display = document.getElementById("productGrid");
 
 const displayItem = (parameter) => {
-  display.innerHTML = ""
-  parameter.forEach((item, index) => {
-    display.innerHTML += `<div class="card col-12 col-md-6 col-lg-3" style="width: 18rem;">
-  <img src="${item.image}" class="card-img-top" alt="image">
-  <div class="card-body">
-    <h5 class="card-title">${item.name}</h5>
-    <p class="card-text"> ${item.category}</p>
-    <p class="btn btn-primary">#${item.price}</p>
-    <p class="btn btn-primary" onclick="addToCart"> Add to Cart</p>
-  </div>
-</div>` })
-}
+  display.innerHTML = "";
+  parameter.forEach((item) => {
+    display.innerHTML += `
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="card glass-card h-100">
+          <img src="${item.image}" class="card-img-top" alt="${item.name}">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">${item.name}</h5>
+            <p class="card-text text-muted-custom">${item.category}</p>
+            <p class="fw-bold fs-5 mt-auto mb-2">$${item.price.toFixed(2)}</p>
+            <button type="button" class="btn btn-primary w-100" onclick="addToCart(${item.id})">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+};
 
-displayItem(products)
-
-
-
-let checkproduct = (type) => {
-  let checked = products.filter((product) => {
-    return product.category === type
-  })
+const checkproduct = (type) => {
+  const checked = products.filter((product) => product.category === type);
   if (checked.length <= 0) {
-    display.innerHTML = `<p>${type} is not available</p>`
+    display.innerHTML = `<p>${type} is not available</p>`;
+  } else {
+    displayItem(checked);
   }
-  else {
-    displayItem(checked)
-  }
-}
+};
 
-
-const electronic = () => {
-  checkproduct("Electronics")
-}
-
-const fashion = () => {
-  checkproduct("Fashion")
-}
-
-const accessories = () => {
-  checkproduct("Accessories")
-}
-
-
-const allItem = () => {
-  displayItem(products)
-}
-
+const electronic = () => checkproduct("Electronics");
+const fashion = () => checkproduct("Fashion");
+const accessories = () => checkproduct("Accessories");
+const allItem = () => displayItem(products);
 
 const search = () => {
-  const userInput = document.getElementById("searchInput").value.toLowerCase().trim()
-  const found = products.filter((filteredProduct) => { return filteredProduct.name.toLowerCase().includes(userInput)})
+  const userInput = document.getElementById("searchInput").value.toLowerCase().trim();
+  const found = products.filter((filteredProduct) =>
+    filteredProduct.name.toLowerCase().includes(userInput)
+  );
   if (found.length <= 0) {
-    display.innerHTML = `${userInput} not Found`
+    display.innerHTML = `<p>${userInput} not Found</p>`;
+  } else {
+    displayItem(found);
   }
-  else{displayItem(found)}
+};
+
+if (successful) {
+  displayItem(products);
+  updateCartBadge();
 }
 
 // const electronic = () => {
