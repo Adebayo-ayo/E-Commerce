@@ -50,6 +50,10 @@ const addToCart = (productId) => {
   updateCartBadge();
 };
 
+
+
+
+
 const display = document.getElementById("productGrid");
 
 const displayItem = (parameter) => {
