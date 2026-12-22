@@ -1,5 +1,53 @@
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
 const successful = JSON.parse(localStorage.getItem("loggedIn"))
+
+
+const checkoutBtn = document.getElementById("checkoutBtn");
+const checkoutError = document.getElementById("checkoutError");
+const orderSummaryContent = document.getElementById("orderSummaryContent");
+const checkoutModal = document.getElementById("checkoutModal");
+
+checkoutBtn.addEventListener("click", () => {
+  if (cart.length <= 0) {
+    checkoutError.classList.remove("d-none");
+    return;
+  }
+
+  checkoutError.classList.add("d-none");
+
+  let grandTotal = 0;
+  orderSummaryContent.innerHTML = "";
+
+  cart.forEach((item) => {
+    const lineTotal = item.quantity * item.price;
+    grandTotal += lineTotal;
+
+    orderSummaryContent.innerHTML += `
+      <div class="d-flex justify-content-between align-items-start mb-2">
+        <div>
+          <div class="fw-semibold">${item.name}</div>
+          <small class="text-muted-custom">Qty: ${item.quantity} &times; $${item.price.toFixed(2)}</small>
+        </div>
+        <span class="fw-semibold">$${lineTotal.toFixed(2)}</span>
+      </div>
+    `;
+  });
+
+  orderSummaryContent.innerHTML += `
+    <hr style="border-color: var(--glass-border)" class="my-2" />
+    <div class="d-flex justify-content-between align-items-center">
+      <span class="fw-bold fs-5">Total Paid</span>
+      <span class="fw-bold fs-5" style="color: var(--accent-red)">$${grandTotal.toFixed(2)}</span>
+    </div>
+  `;
+
+  const modal = bootstrap.Modal.getOrCreateInstance(checkoutModal);
+  modal.show();
+
+  cart = [];
+  localStorage.removeItem("cart");
+  renderCart();
+});
 if (!successful) {
   window.location.href = "login.html";
 } else {
