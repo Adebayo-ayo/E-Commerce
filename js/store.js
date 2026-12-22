@@ -35,13 +35,25 @@ const addToCart = (productId) => {
   const alreadyInCart = cart.find((item) => item.id === productId);
 
   if (alreadyInCart) {
-    alreadyInCart.quantity += 1;
+    if (alreadyInCart.quantity >= includeProduct.stock) {
+      alert(`Sorry, only ${includeProduct.stock} left in stock.`);
+    return;
+    }
+    else {
+      
+      alreadyInCart.quantity += 1;
+    }
   } else {
+    if (includeProduct.stock <= 0) {
+    alert("This item is out of stock.");
+    return;
+  }
     cart.push({
       id: includeProduct.id,
       name: includeProduct.name,
       price: includeProduct.price,
       image: includeProduct.image,
+      stock: includeProduct.stock,
       quantity: 1,
     });
   }

@@ -16,10 +16,12 @@ const products = [
   },
   {
     id: 3,
-    name: "MacBook Air M3",
+    name: "MacBook Pro M3 32GB/1TB 2024",
     price: 1099.0,
     category: "Electronics",
-    image: "https://placehold.co/600x450/18181b/f4f4f5?text=MacBook+Air+M3"
+    image: "https://placehold.co/600x450/18181b/f4f4f5?text=MacBook+Air+M3",
+    stock:5
+  
   },
   {
     id: 4,
