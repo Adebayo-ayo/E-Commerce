@@ -71,10 +71,29 @@ const display = document.getElementById("productGrid");
 const displayItem = (parameter) => {
   display.innerHTML = "";
   parameter.forEach((item) => {
+    const slides = (item.images || [item.image]).map((src, n) => `
+      <div class="carousel-item ${n === 0 ? "active" : ""}">
+        <img src="${src}" class="card-img-top d-block w-100" alt="${item.name} view ${n + 1}">
+      </div>`).join("");
+
     display.innerHTML += `
       <div class="col-12 col-md-6 col-lg-3">
         <div class="card glass-card h-100">
-          <img src="${item.image}" class="card-img-top" alt="${item.name}">
+
+          <!-- TOP: pictures -->
+          <div id="carousel-${item.id}" class="carousel slide" data-bs-interval="false">
+            <div class="carousel-inner">${slides}</div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carousel-${item.id}" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carousel-${item.id}" data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Next</span>
+            </button>
+          </div>
+
+          <!-- BOTTOM: details -->
           <div class="card-body d-flex flex-column">
             <h5 class="card-title">${item.name}</h5>
             <p class="card-text text-muted-custom">${item.category}</p>
@@ -83,6 +102,7 @@ const displayItem = (parameter) => {
               Add to Cart
             </button>
           </div>
+
         </div>
       </div>
     `;
@@ -115,10 +135,10 @@ const search = () => {
   }
 };
 
-if (successful) {
-  displayItem(products);
-  updateCartBadge();
-}
+ if (successful) {
+   displayItem(products);
+   updateCartBadge();
+ }
 
 // const electronic = () => {
 //   display.innerHTML = ""

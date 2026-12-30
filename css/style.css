@@ -1,46 +1,151 @@
-.hero-banner {
-  background: linear-gradient(
-    135deg,
-    rgba(230, 57, 70, 0.16),
-    rgba(58, 134, 255, 0.16)
-  );
-  border: 1px solid var(--glass-border);
-  border-radius: 1.25rem;
+/* Nexa Store: white, black, blue, red, gold. No background washes. */
+:root{--accent-blue:#0A58FF;--accent-red:#E11D48;--gold:#D4AF37;
+--bg:#FFF;--solid:#FFF;--text:#0A0A0A;--muted:rgba(10,10,10,.68);
+--glass-fill:rgba(255,255,255,.6);--glass-border:rgba(10,10,10,.14);
+--edge-a:rgba(10,10,10,.34);--edge-b:rgba(10,10,10,.07);--frost:rgba(255,255,255,.85)}
+:root[data-theme="dark"]{--bg:#0A0A0A;--solid:#0A0A0A;--text:#FFF;--muted:rgba(255,255,255,.72);
+--glass-fill:rgba(255,255,255,.05);--glass-border:rgba(255,255,255,.16);
+--edge-a:rgba(255,255,255,.7);--edge-b:rgba(255,255,255,.07);--frost:rgba(10,10,10,.6)}
+body{background:var(--bg);color:var(--text);min-height:100vh}
+.text-muted-custom{color:var(--muted)!important}
+
+/* Liquid glass: clear fill, thin edge, soft highlight and shadow */
+.glass-card,.glass-btn,#cartItemsContainer>p{position:relative;background:var(--glass-fill);color:var(--text);
+border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);
+-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.glass-card,#cartItemsContainer>p{border-radius:26px}
+.card{--bs-card-color:var(--text);--bs-card-title-color:var(--text)}
+
+/* Buttons */
+.btn{border-radius:999px;font-weight:600}
+.glass-btn{--bs-btn-color:var(--text);--bs-btn-hover-color:var(--text);--bs-btn-active-color:var(--text);--bs-btn-hover-bg:var(--glass-border);--bs-btn-active-bg:var(--glass-border);--bs-btn-hover-border-color:var(--glass-border);--bs-btn-active-border-color:var(--glass-border)}
+.btn-primary,.btn-accent-blue,.btn-accent-red{--fill:var(--accent-blue);--bs-btn-bg:var(--fill);--bs-btn-hover-bg:var(--fill);--bs-btn-active-bg:var(--fill);--bs-btn-color:#FFF;--bs-btn-hover-color:#FFF;--bs-btn-active-color:#FFF;--bs-btn-border-width:0}
+.btn-accent-red{--fill:var(--accent-red)}
+.btn-primary:hover,.btn-accent-blue:hover,.btn-accent-red:hover{filter:brightness(1.12)}
+.badge.bg-danger{background:var(--accent-red)!important}
+.badge.bg-primary{background:var(--accent-blue)!important}
+
+/* Navbar */
+.glass-nav{background:var(--frost);border-bottom:1px solid var(--glass-border);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+#userGreeting,#userGreeting span{color:var(--text)!important}
+@media(max-width:991.98px){.glass-nav .navbar-collapse>div{padding:12px;border:1px solid var(--glass-border);border-radius:24px}}
+
+/* Filters: plain static border so it never clips while scrolling */
+#categoryFilters{flex-wrap:nowrap!important;overflow-x:auto;width:fit-content;max-width:100%;padding:6px;border:1px solid var(--glass-border);border-radius:999px;background:var(--glass-fill)}
+.category-btn{flex-shrink:0}
+.category-btn.text-danger:not(.active){color:var(--text)!important}
+.category-btn.active{background:var(--accent-blue)!important;color:#FFF!important}
+
+/* Inputs */
+.form-control-glass,.form-control-glass:focus{background-color:var(--glass-fill);color:var(--text);border:1px solid var(--glass-border)}
+.form-control-glass{border-radius:999px;padding:.65rem 1rem}
+.form-control-glass:focus{border-color:var(--accent-blue);box-shadow:0 0 0 3px rgba(10,88,255,.35)}
+.form-control-glass::placeholder{color:var(--muted)}
+.accent-link{color:var(--text);text-decoration:underline 2px var(--accent-blue)}
+.alert{display:inline-block;margin:.25rem .5rem}
+
+/* Product cards */
+#productGrid .card{overflow:hidden}
+#productGrid .card-img-top{width:100%;aspect-ratio:4/3;object-fit:cover;opacity:1;border-radius:26px 26px 0 0}
+
+/* Cart */
+#cartItemsContainer>p{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;padding:1rem;margin:0}
+#cartItemsContainer img{width:72px;height:72px;object-fit:cover;border-radius:16px}
+#cartItemsContainer button{border:0;border-radius:999px;min-width:40px;height:40px;background:var(--accent-blue);color:#FFF;font-weight:600}
+#cartItemsContainer button:last-child{background:var(--accent-red);padding:0 1rem;margin-left:auto}
+@media(min-width:992px){main .col-lg-4>.glass-card{position:sticky;top:96px}}
+
+/* Order modal: solid, so nothing bleeds through */
+.modal-glass .modal-content{background:var(--solid);color:var(--text);border:2px solid var(--gold);border-radius:26px}
+.modal-glass .modal-body{border-block:1px solid var(--glass-border)}
+.modal-glass .modal-title i{color:var(--gold)!important}
+:root:not([data-theme="dark"]) .modal-glass .btn-close{filter:none}
+
+/* Login and sign up */
+.auth-showcase{background:#0A0A0A;border-right:1px solid var(--gold)}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:1.5rem}
+.strip img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
+.auth-wrapper .glass-card::after{content:"";position:absolute;inset:-5px;border:2px solid var(--accent-blue);border-radius:31px;pointer-events:none;animation:ring 2.4s ease-in-out infinite}
+@keyframes ring{50%{opacity:.15}}
+@media(prefers-reduced-motion:reduce){.auth-wrapper .glass-card::after{animation:none}}
+
+/* Glass shadows */
+:root{--glass-shadow:inset 0 .5px .5px rgba(255,255,255,.9),0 4px 12px rgba(0,0,0,.14)}
+:root[data-theme="dark"]{--glass-shadow:inset 0 .5px .5px rgba(255,255,255,.5),0 4px 12px rgba(0,0,0,.4)}
+
+/* Rotating backgrounds with a plain white or black wash on top */
+.bg-layer{position:fixed;inset:0;z-index:-2;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s ease}
+.bg-layer.show{opacity:1}
+body[data-bg-page]::before{content:"";position:fixed;inset:0;z-index:-1;background:rgba(255,255,255,.6)}
+:root[data-theme="dark"] body[data-bg-page]::before{background:rgba(10,10,10,.6)}
+.auth-showcase{background:rgba(10,10,10,.6)}
+/* Light mode only: clearer glass so the photos show */
+:root:not([data-theme="dark"]){
+  --glass-fill:rgba(255,255,255,.09);      /* lower = clearer glass */
+  --glass-border:rgba(255,255,255,.7);
+  --muted:rgba(10,10,10,.85);
+  --frost:rgba(255,255,255,.55);           /* navbar */
+  --glass-shadow:inset 0 1px 1px rgba(255,255,255,.9),0 8px 24px rgba(0,0,0,.18);
+}
+:root:not([data-theme="dark"]) body[data-bg-page]::before{background:rgba(255,255,255,.2)}
+
+/* Cart page heading gets its own glass so you can read it on dark photos */
+:root:not([data-theme="dark"]) body[data-bg-page="cart"] main>.mb-4{
+  background:var(--glass-fill);border:1px solid var(--glass-border);border-radius:26px;padding:1rem 1.5rem;
+  box-shadow:var(--glass-shadow);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+}
+/* Product cards: flex column split into 2 clean parts inside the glass card */
+#productGrid > div {
+  display: flex;
 }
 
-.product-card {
-  transition: transform 0.2s ease, border-color 0.2s ease;
+#productGrid .card.glass-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
 }
 
-.product-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--accent-blue);
+/* Part 1 (Top): fixed-height image box — full photo visible, zero overflow */
+#productGrid .carousel {
+  flex: 0 0 220px;
+  height: 220px;
+  margin: 10px 10px 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
 }
 
-.product-img {
+#productGrid .carousel-inner,
+#productGrid .carousel-item {
   width: 100%;
-  height: 200px;
-  object-fit: cover;
+  height: 100%;
 }
 
-.category-btn.active {
-  background-color: var(--accent-red);
-  border-color: var(--accent-red);
-  color: #ffffff;
+#productGrid .card .card-img-top {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 0;
 }
 
-.cart-item-img {
-  width: 80px;
-  height: 80px;
-  object-fit: cover;
-  border-radius: 0.65rem;
+/* Part 2 (Bottom): title, category, price, and Add to Cart inside the card */
+#productGrid .card-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
 }
 
-.modal-glass .modal-content {
-  background: var(--bg-color);
-  color: var(--text-color);
-  border: 1px solid var(--glass-border);
-  border-radius: 1rem;
-  box-shadow: var(--glass-shadow);
+#productGrid .card-body .btn-primary {
+  margin-top: auto;
 }
+
+/* Login and sign up: picture on the left half, form on the right */
+.auth-wrapper .auth-showcase{background:rgba(10,10,10,.15);text-shadow:0 1px 8px #000}
+body[data-bg-page="login"]::before,body[data-bg-page="signup"]::before,
+:root[data-theme="dark"] body[data-bg-page="login"]::before,
+:root[data-theme="dark"] body[data-bg-page="signup"]::before{background:rgba(10,10,10,.35)}
+:root:not([data-theme="dark"]) .auth-wrapper .glass-card{background:rgba(255,255,255,.09)}
